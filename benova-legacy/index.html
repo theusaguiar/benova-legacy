@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BENOVA LEGACY SYSTEM // ARQUIVO HISTÓRICO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="crt-glow"></div>
+
+    <header class="system-header">
+        <div class="header-left">
+            <span class="prompt">benova-legacy@main:~$</span>
+            <span class="command">cat commits.log</span>
+        </div>
+        <div class="header-right">
+            <span class="status-indicator"><span class="blink">●</span> SISTEMA LEGADO</span>
+            <span class="branch">branch: corrupted-main</span>
+            <span class="timestamp" id="timestamp">--:--:--</span>
+        </div>
+    </header>
+
+    <main class="terminal">
+        <div class="terminal-header">
+            <div class="window-controls">
+                <span class="control close"></span>
+                <span class="control minimize"></span>
+                <span class="control maximize"></span>
+            </div>
+            <div class="terminal-title">GIT LOG --ALL --ONELINE --GRAPH</div>
+        </div>
+
+        <div class="terminal-body" id="terminal-body">
+            <div class="output-line system-msg">
+                <span class="prompt">benova-legacy@main:~$</span>
+                <span class="cmd">git log --all --oneline --graph --decorate</span>
+            </div>
+            <div class="output-line loading" id="loading-line">
+                <span class="prompt">benova-legacy@main:~$</span>
+                <span class="cmd">carregando histórico do repositório...</span>
+                <span class="spinner">▓░░░░░░░░░</span>
+            </div>
+        </div>
+
+        <div class="terminal-footer">
+            <div class="footer-left">
+                <span class="hint">[F1] Ajuda  [F2] Commits  [F3] Tags  [F4] Assinaturas  [ESC] Sair</span>
+            </div>
+            <div class="footer-right">
+                <span class="version">BENOVA LEGACY v0.0.1-original</span>
+                <span class="copyright">© 2016-2025 Benova Systems // Arquivo Histórico</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="system-footer">
+        <div class="footer-links">
+            <a href="assinatura.gpg" class="footer-link" data-key="F4">[F4] VERIFICAR ASSINATURAS GPG</a>
+            <a href="tags.html" class="footer-link" data-key="F3">[F3] LISTAR TAGS ANOTADAS</a>
+            <a href="commits.json" class="footer-link" data-key="F2">[F2] COMMITS.JSON (RAW)</a>
+            <span class="footer-divider">|</span>
+            <a href="#" class="footer-link" id="orphan-hint" style="opacity: 0.3;">[?] COMMIT ÓRFÃO NÃO LISTADO</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

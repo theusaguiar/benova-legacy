@@ -1,0 +1,79 @@
+[
+  {
+    "hash": "a1b2c3d",
+    "msg": "fix: adjust tax calc for SP",
+    "author": "souza",
+    "date": "2016-03-14",
+    "ref": "HEAD -> main"
+  },
+  {
+    "hash": "e4f5g6h",
+    "msg": "feat: add Aprospect->Benova migration flag",
+    "author": "matheus",
+    "date": "2016-01-11",
+    "ref": "tag: v1.0.0-aprospect"
+  },
+  {
+    "hash": "i7j8k9l",
+    "msg": "chore: update deps",
+    "author": "dailysouza",
+    "date": "2017-05-22"
+  },
+  {
+    "hash": "m0n1o2p",
+    "msg": "WIP: refactor checkout",
+    "author": "nathan",
+    "date": "2018-09-03"
+  },
+  {
+    "hash": "q3r4s5t",
+    "msg": "BUG: negative stock on BV-404",
+    "author": "tutu",
+    "date": "2019-02-17"
+  },
+  {
+    "hash": "u6v7w8x",
+    "msg": "hotfix: payment gateway timeout",
+    "author": "souza",
+    "date": "2019-11-08"
+  },
+  {
+    "hash": "y9z0a1b",
+    "msg": "REVERT: \"feat: add tracking\" - broke prod",
+    "author": "matheus",
+    "date": "2020-04-12"
+  },
+  {
+    "hash": "c2d3e4f",
+    "msg": "docs: update README",
+    "author": "tutu",
+    "date": "2020-08-30"
+  },
+  {
+    "hash": "g5h6i7j",
+    "msg": "BACKUP: pre-corruption snapshot",
+    "author": "SYSTEM",
+    "date": "2021-06-15",
+    "ref": "tag: backup-pre-corruption"
+  },
+  {
+    "hash": "k8l9m0n",
+    "msg": "merge: corrupted-main into legacy",
+    "author": "renan_corrompido",
+    "date": "2022-01-20",
+    "ref": "HEAD -> corrupted-main"
+  },
+  {
+    "hash": "o1p2q3r",
+    "msg": "chore: cleanup",
+    "author": "dailysouza",
+    "date": "2022-06-10"
+  },
+  {
+    "hash": "f0e1d2c3b4a5",
+    "msg": "🔑 FRAGMENTO_1: \"A chave não está no histórico. Está no que foi APAGADO.\"",
+    "author": "renan_original",
+    "date": "2015-12-31",
+    "orphan": true
+  }
+]
