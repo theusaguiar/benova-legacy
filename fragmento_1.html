@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BENOVA LEGACY // FRAGMENTO_1</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #0a0f0a 0%, #1a2a1a 100%);
+            color: #00ff41;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 32px; }
+        .fragment-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #ff00ff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .hints {
+            background: rgba(255, 136, 0, 0.1);
+            border: 1px solid #ff8800;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .hints h3 { color: #ff8800; margin-bottom: 16px; }
+        .hints ul { list-style: none; padding: 0; }
+        .hints li { margin: 8px 0; padding-left: 20px; position: relative; }
+        .hints li::before { content: '▸'; position: absolute; left: 0; color: #ff8800; }
+        .warning {
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+            color: #ff88ff;
+        }
+        .back-link { display: inline-block; margin-top: 24px; color: #00ff41; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="text-align: center; font-size: 2rem; margin-bottom: 8px; color: #ff00ff;">
+                🔑 FRAGMENTO_1/5
+            </h1>
+            <p style="text-align: center; color: #88ff88; opacity: 0.8;">
+                Commit órfão detectado — Hash: f0e1d2c3b4a5
+            </p>
+        </div>
+
+        <div class="fragment-box">
+-----BEGIN ORIGINAL SIGNATURE-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwJENcKd4tQJF3hK7X9m2R
+vY8nH4pG5sP1qL6wF8aB3cD2eE7fG9hJ4kK6mL1nM8oP3qR5sT7uV2vW4xY6zA8b
+C1dE3fG5hJ7kL9mN2oP4qR6sT8uV0vW2xY4zA6bC8dE0fG2hJ4k6lM8nO1pQ3rS
+5tU7vW9xY1zA3bC5dE7fG9hJ1kL3mN5oP7qR9sT1uV3vW5xY7zA9bC1dE3fG5hJ
+7kL9mN2oP4qR6sT8uV0vW2xY4zA6bC8dE0fG2hJ4k6lM8nO1pQ3rS5tU7vW9xY
+1zA3bC5dE7fG9hJ1kL3mN5oP7qR9sT1uV3vW5xY7zA9bC1dE3fG5hJ7kL9mN2oP
+4qR6sT8uVwIDAQAB
+-----END ORIGINAL SIGNATURE-----
+        </div>
+
+        <div class="hints">
+            <h3>💡 DICAS PARA A PRÓXIMA ETAPA:</h3>
+            <ul>
+                <li><a href="conciliacao.html" style="color: #ff8800; text-decoration: underline;">"O que mudou na conciliação de junho 2019 que ninguém notou?"</a></li>
+                <li>"Três diferenças absolutas somam 7274.08"</li>
+                <li>"Use o <code>/stash show stash@{2}</code> no bot Discord"</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            ⚠️ Este fragmento é parte de uma cadeia de 5. Todos são necessários para o ROLLBACK final.
+        </div>
+
+        <div style="text-align: center; margin-top: 32px;">
+            <a href="index.html" class="back-link">◀ VOLTAR AOS COMMITS</a>
+        </div>
+    </div>
+
+    <script src="fragment-tracker.js"></script>
+    <script>
+        // Auto-coletar fragmento 1 ao acessar esta página
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.FragmentTracker) {
+                window.FragmentTracker.collectFragment(1);
+            }
+        });
+
+        const now = new Date();
+        const statusEl = document.createElement('div');
+        statusEl.style.cssText = 'position: fixed; bottom: 16px; left: 16px; color: #006611; font-size: 0.8rem; opacity: 0.5;';
+        statusEl.textContent = now.toLocaleString('pt-BR');
+        document.body.appendChild(statusEl);
+    </script>
+</body>
+</html>

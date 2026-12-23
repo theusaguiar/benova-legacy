@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BENOVA LEGACY // CONCILIAÇÃO LEGADO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #0a0f0a 0%, #1a2a1a 100%);
+            color: #00ff41;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 32px; }
+        .table-wrapper {
+            overflow-x: auto;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #003300;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #003300;
+        }
+        th {
+            background: linear-gradient(180deg, #0d1a0d, #001100);
+            color: #00ff41;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover td { background: rgba(0, 255, 65, 0.05); }
+        .highlight { background: rgba(255, 0, 255, 0.2) !important; }
+        .diff { color: #ff00ff; font-weight: 700; }
+        .original { color: #888888; text-decoration: line-through; }
+        .corrected { color: #00ff41; }
+        .abs-value { color: #ffff00; font-weight: 700; }
+        .sum-box {
+            background: rgba(255, 136, 0, 0.1);
+            border: 2px solid #ff8800;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .sum-value { font-size: 2.5rem; font-weight: 700; color: #ff8800; font-family: 'Space Mono', monospace; }
+        .sum-label { color: #ffaa44; margin-top: 8px; }
+        .hints {
+            background: rgba(255, 136, 0, 0.1);
+            border: 1px solid #ff8800;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .hints h3 { color: #ff8800; margin-bottom: 16px; }
+        .hints ul { list-style: none; padding: 0; }
+        .hints li { margin: 8px 0; padding-left: 20px; position: relative; }
+        .hints li::before { content: '▸'; position: absolute; left: 0; color: #ff8800; }
+        .back-link { display: inline-block; margin-top: 24px; color: #00ff41; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="text-align: center; font-size: 2rem; margin-bottom: 8px; color: #ff8800;">
+                📊 CONCILIAÇÃO LEGADO — JUNHO 2019
+            </h1>
+            <p style="text-align: center; color: #88ff88; opacity: 0.8;">
+                Arquivo: conciliacao_legado.xlsx | Três linhas alteradas | Soma absoluta: 7274.08
+            </p>
+        </div>
+
+        <div class="sum-box">
+            <div class="sum-value">7.274,08</div>
+            <div class="sum-label">Soma dos valores absolutos das 3 diferenças</div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Valor Original</th>
+                        <th>Valor Corrigido</th>
+                        <th>Diferença</th>
+                        <th>Absoluto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight">
+                        <td>12/06/2019</td>
+                        <td>Pagamento Fornecedor XPTO</td>
+                        <td class="original">R$ 5.436,56</td>
+                        <td class="corrected">R$ 2.718,28</td>
+                        <td class="diff">-2.718,28</td>
+                        <td class="abs-value">2.718,28</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>18/06/2019</td>
+                        <td>Recebimento Cliente ABC</td>
+                        <td class="original">R$ 14.142,10</td>
+                        <td class="corrected">R$ 12.727,89</td>
+                        <td class="diff">-1.414,21</td>
+                        <td class="abs-value">1.414,21</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>25/06/2019</td>
+                        <td>Ajuste Cambial USD/BRL</td>
+                        <td class="original">R$ 31.415,90</td>
+                        <td class="corrected">R$ 28.274,31</td>
+                        <td class="diff">-3.141,59</td>
+                        <td class="abs-value">3.141,59</td>
+                    </tr>
+                    <tr>
+                        <td>03/06/2019</td>
+                        <td>Salário Equipe</td>
+                        <td>R$ 45.000,00</td>
+                        <td>R$ 45.000,00</td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>07/06/2019</td>
+                        <td>Aluguel Escritório</td>
+                        <td>R$ 12.500,00</td>
+                        <td>R$ 12.500,00</td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>14/06/2019</td>
+                        <td>Marketing Digital</td>
+                        <td>R$ 8.900,00</td>
+                        <td>R$ 8.900,00</td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>21/06/2019</td>
+                        <td>Infraestrutura Cloud</td>
+                        <td>R$ 23.400,00</td>
+                        <td>R$ 23.400,00</td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>28/06/2019</td>
+                        <td>Impostos</td>
+                        <td>R$ 18.750,00</td>
+                        <td>R$ 18.750,00</td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hints">
+            <h3>💡 ANÁLISE:</h3>
+            <ul>
+                <li>As 3 linhas destacadas (rosa) foram <strong>alteradas silenciosamente</strong> na conciliação de junho 2019</li>
+                <li>Valores absolutos das diferenças: <strong>2.718,28 + 1.414,21 + 3.141,59 = 7.274,08</strong></li>
+                <li>Esses números parecem familiares... <code>e ≈ 2.718</code>, <code>√2 ≈ 1.414</code>, <code>π ≈ 3.141</code></li>
+                <li>O valor <code>7274.08</code> é a <strong>chave (FRAGMENTO_2)</strong> para a próxima etapa</li>
+                <li>Próximo: Use <code>/stash show stash@{2}</code> no bot Discord para o FRAGMENTO_3</li>
+                <li>Depois: Verifique a <a href="assinatura.gpg" style="color: #ff8800; text-decoration: underline;">assinatura GPG (Chave C)</a> para o FRAGMENTO_4</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 32px;">
+            <a href="index.html" class="back-link">◀ VOLTAR AOS COMMITS</a>
+        </div>
+    </div>
+
+    <script src="fragment-tracker.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.FragmentTracker) {
+                window.FragmentTracker.collectFragment(2);
+            }
+        });
+
+        const now = new Date();
+        const statusEl = document.createElement('div');
+        statusEl.style.cssText = 'position: fixed; bottom: 16px; left: 16px; color: #006611; font-size: 0.8rem; opacity: 0.5;';
+        statusEl.textContent = now.toLocaleString('pt-BR');
+        document.body.appendChild(statusEl);
+    </script>
+</body>
+</html>
