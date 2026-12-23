@@ -61,13 +61,14 @@
     <footer class="system-footer">
         <div class="footer-links">
             <a href="assinatura.gpg" class="footer-link" data-key="F4">[F4] VERIFICAR ASSINATURAS GPG</a>
-            <a href="tags.html" class="footer-link" data-key="F3">[F3] LISTAR TAGS ANOTADAS</a>
+            <a href="tags.html" class="footer-link" data-key="F3" id="tags-link" onclick="return checkTagsAccess(event)">[F3] LISTAR TAGS ANOTADAS</a>
             <a href="commits.json" class="footer-link" data-key="F2">[F2] COMMITS.JSON (RAW)</a>
             <span class="footer-divider">|</span>
-            <a href="#" class="footer-link" id="orphan-hint" style="opacity: 0.3;">[?] COMMIT ÓRFÃO NÃO LISTADO</a>
+            <a href="fragmento_1.html" class="footer-link" id="orphan-hint" style="opacity: 0.3;">[?] COMMIT ÓRFÃO NÃO LISTADO</a>
         </div>
     </footer>
 
+    <script src="fragment-tracker.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

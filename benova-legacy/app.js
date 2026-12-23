@@ -9,7 +9,7 @@
     // ========== CONFIG ==========
     const COMMITS_URL = 'commits.json';
     const ORPHAN_HASH = 'f0e1d2c3b4a5'; // Hash do commit órfão
-    const FRAGMENT_1_URL = 'fragmento_1.txt';
+    const FRAGMENT_1_URL = 'fragmento_1.html';
 
     // ========== DOM ELEMENTS ==========
     const terminalBody = document.getElementById('terminal-body');
@@ -192,10 +192,26 @@ Acesse: <a href="${FRAGMENT_1_URL}" style="color: var(--accent-magenta); text-de
                 e.preventDefault();
                 window.open('commits.json', '_blank');
             }
-            // F3 - Tags
+            // F3 - Tags (protegido - precisa de fragmentos 1-4)
             if (e.key === 'F3') {
                 e.preventDefault();
-                window.location.href = 'tags.html';
+                if (window.FragmentTracker && window.FragmentTracker.canAccessFinalHash()) {
+                    window.location.href = 'tags.html';
+                } else {
+                    const progress = window.FragmentTracker ? window.FragmentTracker.getProgress() : 0;
+                    const nextRequired = window.FragmentTracker ? window.FragmentTracker.getNextRequiredFragment() : 1;
+                    const fragmentNames = {
+                        1: 'FRAGMENTO_1 (fragmento_1.txt)',
+                        2: 'FRAGMENTO_2 (conciliacao_legado.xlsx)',
+                        3: 'FRAGMENTO_3 (/stash show stash@{2} no bot)',
+                        4: 'FRAGMENTO_4 (assinatura.gpg)'
+                    };
+                    alert(`🔒 ACESSO RESTRITO — F3 BLOQUEADO\n\n` +
+                        `Você precisa coletar os 4 primeiros fragmentos para acessar as tags.\n\n` +
+                        `Progresso: ${progress}/5\n` +
+                        `Próximo: ${fragmentNames[nextRequired] || 'Desconhecido'}\n\n` +
+                        `Dica: Use F2 para ver commits.json, F4 para assinaturas GPG.`);
+                }
             }
             // F4 - Assinaturas GPG
             if (e.key === 'F4') {
@@ -226,6 +242,29 @@ Acesse: <a href="${FRAGMENT_1_URL}" style="color: var(--accent-magenta); text-de
             <span class="prompt">benova-legacy@main:~$</span>
             <span class="cmd" style="color: var(--accent-red);">ERRO: ${escapeHtml(msg)}</span>
         `;
+    }
+
+    // ========== TAGS ACCESS CHECK ==========
+    function checkTagsAccess(event) {
+        if (window.FragmentTracker && window.FragmentTracker.canAccessFinalHash()) {
+            return true; // Permitir navegação
+        }
+
+        event.preventDefault();
+        const progress = window.FragmentTracker ? window.FragmentTracker.getProgress() : 0;
+        const nextRequired = window.FragmentTracker ? window.FragmentTracker.getNextRequiredFragment() : 1;
+        const fragmentNames = {
+            1: 'FRAGMENTO_1 (fragmento_1.txt)',
+            2: 'FRAGMENTO_2 (conciliacao_legado.xlsx)',
+            3: 'FRAGMENTO_3 (/stash show stash@{2} no bot)',
+            4: 'FRAGMENTO_4 (assinatura.gpg)'
+        };
+        alert(`🔒 ACESSO RESTRITO — TAGS BLOQUEADAS\n\n` +
+            `Você precisa coletar os 4 primeiros fragmentos para acessar as tags.\n\n` +
+            `Progresso: ${progress}/5\n` +
+            `Próximo: ${fragmentNames[nextRequired] || 'Desconhecido'}\n\n` +
+            `Dica: Use F2 para ver commits.json, F4 para assinaturas GPG.`);
+        return false;
     }
 
     // ========== START ==========

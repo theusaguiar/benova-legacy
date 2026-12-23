@@ -90,6 +90,101 @@
             background: #00ff41;
             color: #001100;
         }
+        /* Estilos para estado bloqueado */
+        .locked-section {
+            opacity: 0.4;
+            pointer-events: none;
+            position: relative;
+        }
+        .locked-section::after {
+            content: '🔒 FRAGMENTOS 1-4 NECESSÁRIOS';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff00ff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: 0 0 16px #ff00ff;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #001100;
+            border: 1px solid #003300;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #ff00ff);
+            transition: width 0.5s ease;
+        }
+        .fragment-status {
+            display: flex;
+            gap: 8px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .fragment-badge {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid;
+        }
+        .fragment-badge.collected {
+            background: rgba(0, 255, 65, 0.2);
+            border-color: #00ff41;
+            color: #00ff41;
+        }
+        .fragment-badge.missing {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff3333;
+            color: #ff3333;
+        }
+        .fragment-badge.current {
+            background: rgba(255, 255, 0, 0.2);
+            border-color: #ffff00;
+            color: #ffff00;
+            animation: pulse-yellow 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-yellow {
+            0%, 100% { box-shadow: 0 0 8px rgba(255, 255, 0, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(255, 255, 0, 0.6); }
+        }
+        .access-denied {
+            text-align: center;
+            padding: 32px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff3333;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+        .access-denied h3 { color: #ff3333; margin-bottom: 16px; }
+        .access-denied p { color: #ff8888; }
+        .access-granted {
+            text-align: center;
+            padding: 32px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+        .access-granted h3 { color: #00ff41; margin-bottom: 16px; }
+        .hint-box {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00ffff;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 0.85rem;
+        }
+        .hint-box strong { color: #00ffff; }
     </style>
 </head>
 <body>
@@ -101,6 +196,16 @@
             <p style="text-align: center; color: #00aa44; opacity: 0.8;">
                 Repositório: <code>benova-legacy</code> · Branch: <code>corrupted-main</code>
             </p>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div style="text-align: center; margin-bottom: 32px; padding: 20px; background: rgba(0, 255, 65, 0.05); border: 1px solid #003300; border-radius: 8px;">
+            <h2 style="color: #00ff41; margin-bottom: 12px;">📊 PROGRESSO DA OPERAÇÃO</h2>
+            <div class="progress-bar" id="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p id="progress-text" style="color: #00aa44; font-size: 0.9rem;">0/5 fragmentos coletados</p>
+            <div class="fragment-status" id="fragment-status"></div>
         </div>
 
         <ul class="tag-list">
@@ -149,20 +254,26 @@
             </li>
         </ul>
 
-        <div class="fragment-final">
+        <!-- Seção do Fragmento Final (condicional) -->
+        <div id="final-fragment-section" class="fragment-final" style="display: none;">
             <h3 style="text-align: center; color: #ff00ff;">🔐 FRAGMENTO FINAL DESBLOQUEADO</h3>
             <p style="text-align: center; opacity: 0.8; margin-bottom: 16px;">
                 A tag <code>v0.0.1-original</code> continha a assinatura original do Renan.
                 Use o hash como parte da senha de ROLLBACK.
             </p>
 
-            <div class="final-hash">
-                HASH FINAL: a3f2e1d4b5c6...
+            <div class="final-hash" id="final-hash-display">
+                HASH FINAL: <span id="final-hash-value">CARREGANDO...</span>
             </div>
 
             <p style="text-align: center; color: #ff88ff; margin-top: 16px;">
                 Forma a senha: <code>ROLLBACK:&lt;hash&gt;</code>
             </p>
+
+            <div class="hint-box">
+                <strong>💡 Lembrete:</strong> Este hash só é revelado após coletar os 4 fragmentos anteriores.
+                O bot no Discord validará se você tem todos os 5 fragmentos antes de aceitar o ROLLBACK.
+            </div>
 
             <div style="text-align: center; margin-top: 24px;">
                 <a href="#" class="tag-link" onclick="history.back(); return false;">
@@ -170,10 +281,128 @@
                 </a>
             </div>
         </div>
+
+        <!-- Mensagem de acesso negado -->
+        <div id="access-denied" class="access-denied" style="display: none;">
+            <h3>🔒 ACESSO RESTRITO</h3>
+            <p>O <strong>Fragmento 5/5</strong> (hash final do ROLLBACK) está bloqueado.</p>
+            <p>Você precisa coletar os <strong>4 fragmentos anteriores</strong> primeiro:</p>
+            <div style="margin: 16px 0; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto;">
+                <div style="margin: 8px 0;"><strong>1.</strong> FRAGMENTO_1 — Commit órfão (<code>fragmento_1.txt</code>)</div>
+                <div style="margin: 8px 0;"><strong>2.</strong> FRAGMENTO_2 — Conciliação financeira (<code>conciliacao_legado.xlsx</code>)</div>
+                <div style="margin: 8px 0;"><strong>3.</strong> FRAGMENTO_3 — Stash @{2} (comando <code>/stash show stash@{2}</code> no bot)</div>
+                <div style="margin: 8px 0;"><strong>4.</strong> FRAGMENTO_4 — Verificação GPG Chave C (<code>assinatura.gpg</code>)</div>
+            </div>
+            <p style="color: #ff8800; margin-top: 16px;">💡 O progresso é salvo automaticamente no seu navegador.</p>
+        </div>
+
+        <!-- Mensagem de acesso concedido mas fragmentos faltando -->
+        <div id="access-partial" class="access-denied" style="display: none; border-color: #ff8800; background: rgba(255, 136, 0, 0.1);">
+            <h3 style="color: #ff8800;">⚠️ FRAGMENTOS INCOMPLETOS</h3>
+            <p id="partial-message">Você coletou alguns fragmentos, mas ainda faltam outros.</p>
+            <p style="color: #ffaa88; margin-top: 16px;">Continue a investigação para desbloquear o hash final.</p>
+        </div>
     </div>
 
+    <script src="fragment-tracker.js"></script>
     <script>
-        // Atualizar hora
+        // Hash final (mesmo valor do campaignData.js)
+        const FINAL_ROLLBACK_HASH = 'a3f2e1d4b5c6f7e8d9a0b1c2d3e4f5a6b7c8d9e0';
+
+        // Nomes dos fragmentos para exibição
+        const FRAGMENT_NAMES = {
+            1: 'FRAGMENTO_1 — Commit órfão',
+            2: 'FRAGMENTO_2 — Conciliação',
+            3: 'FRAGMENTO_3 — Stash@{2}',
+            4: 'FRAGMENTO_4 — GPG Chave C',
+            5: 'FRAGMENTO_5 — Hash Final'
+        };
+
+        // Atualizar UI baseado no progresso
+        function updateProgressUI() {
+            const tracker = window.FragmentTracker;
+            const progress = tracker.getProgress();
+            const collected = tracker.getCollectedFragments();
+            const nextRequired = tracker.getNextRequiredFragment();
+            const canAccessFinal = tracker.canAccessFinalHash();
+
+            // Atualizar barra de progresso
+            const fill = document.getElementById('progress-fill');
+            const text = document.getElementById('progress-text');
+            if (fill) fill.style.width = `${(progress / 5) * 100}%`;
+            if (text) text.textContent = `${progress}/5 fragmentos coletados`;
+
+            // Atualizar badges de fragmentos
+            const statusContainer = document.getElementById('fragment-status');
+            if (statusContainer) {
+                statusContainer.innerHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    const badge = document.createElement('span');
+                    badge.className = 'fragment-badge';
+                    badge.textContent = `F${i}`;
+                    if (collected.includes(i)) {
+                        badge.classList.add('collected');
+                        badge.title = `${FRAGMENT_NAMES[i]} ✓ Coletado`;
+                    } else if (i === nextRequired) {
+                        badge.classList.add('current');
+                        badge.title = `${FRAGMENT_NAMES[i]} — PRÓXIMO`;
+                    } else {
+                        badge.classList.add('missing');
+                        badge.title = `${FRAGMENT_NAMES[i]} — Pendente`;
+                    }
+                    statusContainer.appendChild(badge);
+                }
+            }
+
+            // Mostrar/ocultar seções
+            const finalSection = document.getElementById('final-fragment-section');
+            const accessDenied = document.getElementById('access-denied');
+            const accessPartial = document.getElementById('access-partial');
+
+            if (canAccessFinal) {
+                // Tem 1-4, pode ver o 5
+                if (finalSection) finalSection.style.display = 'block';
+                if (accessDenied) accessDenied.style.display = 'none';
+                if (accessPartial) accessPartial.style.display = 'none';
+
+                // Mostrar hash final
+                const hashDisplay = document.getElementById('final-hash-value');
+                if (hashDisplay) hashDisplay.textContent = FINAL_ROLLBACK_HASH;
+
+                // Auto-coletar fragmento 5 se ainda não coletado
+                if (!collected.includes(5)) {
+                    tracker.collectFragment(5);
+                }
+            } else if (progress === 0) {
+                // Nenhum fragmento
+                if (finalSection) finalSection.style.display = 'none';
+                if (accessDenied) accessDenied.style.display = 'block';
+                if (accessPartial) accessPartial.style.display = 'none';
+            } else {
+                // Tem alguns mas não todos 1-4
+                if (finalSection) finalSection.style.display = 'none';
+                if (accessDenied) accessDenied.style.display = 'none';
+                if (accessPartial) accessPartial.style.display = 'block';
+
+                const missing = [1, 2, 3, 4].filter(id => !collected.includes(id));
+                const msg = document.getElementById('partial-message');
+                if (msg) {
+                    msg.innerHTML = `Você tem <strong>${progress}/4</strong> fragmentos necessários. Faltam: <strong>${missing.map(m => FRAGMENT_NAMES[m]).join(', ')}</strong>.`;
+                }
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+
+            // Escutar eventos de coleta
+            window.addEventListener('benegados:fragmentCollected', () => {
+                updateProgressUI();
+            });
+        });
+
+        // Atualizar hora no footer
         const now = new Date();
         const statusEl = document.createElement('div');
         statusEl.style.cssText = 'position: fixed; bottom: 16px; left: 16px; color: #006611; font-size: 0.8rem; opacity: 0.5;';
