@@ -1,0 +1,25 @@
+LINHA;DESCRIÇÃO;ORIGINAL;CORROMPIDA;DIFERENÇA;STATUS
+1;Pagamento fornecedor Aprospect - Ref: P-2019-0456;12345.67;12345.67;0;OK - Conciliado
+2;Taxa de manutenção sistema - Mensal;890.00;890.00;0;OK - Conciliado
+3;Comissão vendas mês;15230.50;15230.50;0;OK - Conciliado
+4;Estorno interno BV-404;2718.28;0.00;2718.28;⚠️ ALTERADO - CORROMPIDO
+5;Taxa gateway (oculta) - Novo registro;0.00;1414.21;1414.21;⚠️ ALTERADO - CORROMPIDO
+6;Ajuste manual "renan" - Não documentado;0.00;3141.59;3141.59;⚠️ ALTERADO - CORROMPIDO
+7;Frete internacional - Ref: P-2019-0489;3200.00;3200.00;0;OK - Conciliado
+8;Desconto cliente VIP;450.00;450.00;0;OK - Conciliado
+9;Taxa de renovação hosting;790.00;790.00;0;OK - Conciliado
+10;Pagamento funcionário - Ref: F-2019-078;2800.00;2800.00;0;OK - Conciliado
+
+=== RESUMO DA ANÁLISE ===
+Total Original: 44666.45
+Total Corrompido: 44666.45
+Diferença Líquida: 7274.08
+
+⚠️ 3 LINHAS DISTORCIDAS IDENTIFICADAS:
+- Linha 4: -2718.28
+- Linha 5: +1414.21
+- Linha 6: +3141.59
+
+=== PRÓXIMA EtAPA ===
+A soma das diferenças absolutas (2718.28 + 1414.21 + 3141.59) = 7274.08
+Use este valor como parte da chave no próximo ambiente.

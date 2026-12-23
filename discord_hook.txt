@@ -1,0 +1,20 @@
+🔴 **[SYSTEM ALERT]** RENAN_CORROMPIDO.exe — RECOMPOSIÇÃO DETECTADA
+
+📦 Fonte: refs/heads/corrupted-main
+⚠️ 5 fragmentos .originais espalhados em backups legados
+⏳ Tempo até merge automático: 4 horas
+🛡️ Sistema SOUZA: OFFLINE (precisa reativar)
+
+> "Vocês apagaram o binário. Mas o fonte... o fonte continua no repositório."
+> — commit f0e1d2c3b4a5
+
+🎯 **OBJETIVO:** Encontrar os 5 fragmentos .originais e executar ROLLBACK.
+📍 **PRIMEIRA PISTA:** O repositório legado não está onde vocês deixaram.
+
+🔗 https://benegados.github.io/benova-legacy/
+
+---
+💡 **DICA:** O histórico de commits tem algo que o git log "normal" não mostra. Procure o commit que não tem pai.
+---
+
+*// Mensagem gerada automaticamente pelo sistema S.O.U.Z.A.*
