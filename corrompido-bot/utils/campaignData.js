@@ -11,8 +11,8 @@ const ORPHAN_COMMIT_HASH = 'f0e1d2c3b4a5';
 // Valor da conciliação (etapa 2)
 const CONCILIACAO_SOMA = '7274.08';
 
-// Hash final do ROLLBACK (tag v0.0.1-original)
-const FINAL_ROLLBACK_HASH = 'a3f2e1d4b5c6f7e8d9a0b1c2d3e4f5a6b7c8d9e0';
+// Hash final do ROLLBACK (concatenação dos fragmentos 1-3)
+const FINAL_ROLLBACK_HASH = 'f0e1d2c3b4a57274.08MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmQENBGBj8dUICAD3bX3f5kL3mN2oP4qR6sT8uV0vW2xY4zA6bC8dE0fG2hJ4k';
 
 // Fragmentos da campanha
 const FRAGMENTS = {
