@@ -68,7 +68,29 @@
         </div>
     </footer>
 
+    <!-- Progress indicator in footer -->
+    <div class="system-footer" style="padding: 12px 24px; border-top: 1px solid #003300; margin-top: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <span style="color: #00aa44; font-size: 0.85rem;">Progresso: <strong id="footerProgress">0/5</strong></span>
+            <span style="color: #ff8800; font-size: 0.8rem;">Benova Legacy System</span>
+        </div>
+    </div>
+
     <script src="fragment-tracker.js"></script>
     <script src="app.js"></script>
+    <script>
+        // Atualizar progresso no footer
+        function updateFooterProgress() {
+            const tracker = window.FragmentTracker;
+            if (!tracker) return;
+            const progress = tracker.getProgress();
+            const el = document.getElementById('footerProgress');
+            if (el) el.textContent = progress + '/5';
+        }
+        // Aguardar fragment-tracker carregar
+        setTimeout(updateFooterProgress, 100);
+        // Atualizar quando storage mudar
+        window.addEventListener('storage', updateFooterProgress);
+    </script>
 </body>
 </html>

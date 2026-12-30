@@ -65,10 +65,83 @@
         .steps li { margin: 8px 0; color: #ffaa88; }
         .step-link { color: #00ff41; text-decoration: underline; }
         .back-link { display: inline-block; margin-top: 24px; color: #00ff41; }
+
+        /* Progress panel */
+        .progress-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #003300;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .progress-title { color: #ff8800; font-size: 1.2rem; font-weight: 700; }
+        .progress-count {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .progress-count.complete { color: #00ff41; }
+        .progress-count.can-access { color: #ff8800; }
+        .progress-count.incomplete { color: #ff00ff; }
+        .progress-bar {
+            height: 8px;
+            background: #001100;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff00ff, #ff8800, #00ff41);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        .progress-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .progress-step {
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            border-left: 3px solid #444;
+            transition: all 0.2s;
+        }
+        .progress-step.collected {
+            border-left-color: #00ff41;
+            background: rgba(0, 255, 65, 0.1);
+        }
+        .progress-step.current {
+            border-left-color: #ff8800;
+            background: rgba(255, 136, 0, 0.1);
+        }
+        .step-number { color: #ff8800; font-weight: 700; font-size: 1.2rem; }
+        .step-name { color: #88ff88; margin-top: 4px; }
+        .step-source { color: #888; font-size: 0.75rem; margin-top: 2px; }
+        .step-status { margin-top: 8px; font-size: 0.85rem; }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Progress Panel -->
+        <div class="progress-panel" id="progressPanel">
+            <div class="progress-header">
+                <span class="progress-title">📊 SEU PROGRESSO</span>
+                <span class="progress-count incomplete" id="progressCount">0/5</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-steps" id="progressSteps"></div>
+        </div>
+
         <div class="header">
             <h1 style="text-align: center; font-size: 2rem; margin-bottom: 8px; color: #ff8800;">
                 CONCILIAÇÃO LEGADO - JUNHO 2019
@@ -123,7 +196,7 @@
         <div class="steps">
             <h3>PASSOS PARA CONTINUAR:</h3>
             <ol>
-                <li>Foi coletado automaticamente: <strong>FRAGMENTO_2</strong> (chave: 7274.08)</li>
+                <li>Foi coletado automaticamente: <strong>FRAGMENTO_2</strong> (chave: 7274.08) ✅</li>
                 <li>No Discord: <code>/stash show stash@{2}</code> para FRAGMENTO_3</li>
                 <li>Acesse: <a href="assinatura.gpg" class="step-link">assinatura.gpg</a> para FRAGMENTO_4</li>
                 <li>Apos coletar todos, acesse <a href="tags.html" class="step-link">tags.html</a> para FRAGMENTO_5</li>
@@ -137,11 +210,62 @@
 
     <script src="fragment-tracker.js"></script>
     <script>
+        // Dados dos fragmentos para UI
+        const FRAGMENT_DATA = {
+            1: { name: 'FRAGMENTO_1', source: 'fragmento_1.html (commit órfão)' },
+            2: { name: 'FRAGMENTO_2', source: 'conciliacao.html (soma 7274.08)' },
+            3: { name: 'FRAGMENTO_3', source: '/stash show stash@{2} no Discord' },
+            4: { name: 'FRAGMENTO_4', source: 'assinatura.gpg (Chave C GPG)' },
+            5: { name: 'FRAGMENTO_5', source: 'tags.html (requer 1-4)' }
+        };
+
+        // Auto-coletar fragmento 2 e atualizar UI
         document.addEventListener('DOMContentLoaded', () => {
             if (window.FragmentTracker) {
                 window.FragmentTracker.collectFragment(2);
+                window.FragmentTracker.updateProgressUI();
             }
+            updateProgressUI();
         });
+
+        function updateProgressUI() {
+            const tracker = window.FragmentTracker;
+            if (!tracker) return;
+
+            const collected = tracker.getCollectedFragments();
+            const progress = collected.length;
+            const hasAll = tracker.hasAllFragments();
+            const canAccessFinal = tracker.canViewFinalTag();
+            const nextRequired = tracker.getNextRequiredFragment();
+
+            const progressCount = document.getElementById('progressCount');
+            const progressFill = document.getElementById('progressFill');
+            const progressSteps = document.getElementById('progressSteps');
+
+            if (progressCount) {
+                progressCount.textContent = progress + '/5';
+                progressCount.className = 'progress-count ' + (hasAll ? 'complete' : (canAccessFinal ? 'can-access' : 'incomplete'));
+            }
+            if (progressFill) {
+                progressFill.style.width = (progress / 5 * 100) + '%';
+            }
+            if (progressSteps) {
+                progressSteps.innerHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    const has = collected.includes(i);
+                    const isNext = (!has && i === nextRequired);
+                    const step = document.createElement('div');
+                    step.className = 'progress-step ' + (has ? 'collected' : (isNext ? 'current' : ''));
+                    step.innerHTML = `
+                        <span class="step-number">${i}</span>
+                        <div class="step-name">${FRAGMENT_DATA[i].name}</div>
+                        <div class="step-source">${FRAGMENT_DATA[i].source}</div>
+                        <div class="step-status">${has ? '✅ Coletado' : (isNext ? '👉 Próximo' : '⏳ Pendente')}</div>
+                    `;
+                    progressSteps.appendChild(step);
+                }
+            }
+        }
 
         const now = new Date();
         const statusEl = document.createElement('div');
