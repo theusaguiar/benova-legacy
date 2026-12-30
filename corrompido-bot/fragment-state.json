@@ -1,0 +1,17 @@
+{
+  "users": {
+    "915585999344631808": {
+      "fragments": [
+        3
+      ],
+      "timestamps": {
+        "3": 1797995438065
+      }
+    }
+  },
+  "rollback": {
+    "triggered": false,
+    "triggeredBy": null,
+    "triggeredAt": null
+  }
+}
